@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Space Lightplay
  * Description:       Lightweight video block for YouTube, Vimeo and self-hosted video. Nothing external loads until the visitor asks for it.
- * Version:           2.0.0
+ * Version:           2.0.1
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Author:            Vlad Zelinskyi
@@ -14,7 +14,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SPACE_LIGHTPLAY_VERSION', '2.0.0' );
+define( 'SPACE_LIGHTPLAY_VERSION', '2.0.1' );
 define( 'SPACE_LIGHTPLAY_FILE', __FILE__ );
 define( 'SPACE_LIGHTPLAY_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SPACE_LIGHTPLAY_URL', plugin_dir_url( __FILE__ ) );
@@ -42,6 +42,14 @@ function space_lightplay_register() {
 		true
 	);
 	wp_set_script_translations( 'space-lightplay-editor', 'space-lightplay', SPACE_LIGHTPLAY_DIR . 'languages' );
+	// WordPress 7.2+ takes the inner blocks template from the block type (the `template` prop is deprecated there).
+	wp_add_inline_script(
+		'space-lightplay-editor',
+		'window.spaceLightplayEditor = ' . wp_json_encode(
+			array( 'blockTypeTemplate' => version_compare( get_bloginfo( 'version' ), '7.2', '>=' ) )
+		) . ';',
+		'before'
+	);
 
 	// Minified builds of view*.js (sources ship alongside; SCRIPT_DEBUG loads them).
 	// Rebuild after editing: npx terser assets/view.js -c -m -o assets/view.min.js (same for view-observe, view-lightbox).

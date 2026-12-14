@@ -3,9 +3,9 @@ Contributors: wpspacenerd
 Donate link: https://www.spacenerd.space/
 Tags: video, youtube, vimeo, background video, lazy load
 Requires at least: 6.5
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.0.0
+Stable tag: 2.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -138,6 +138,10 @@ No options, tables or transients are created. Posters copied into the Media Libr
 Big update: Vimeo and self-hosted video, lightbox, autoplay when in view, start/end time, end screen, a new Background video block, consent notice and HD local posters. Requires WordPress 6.5+. Existing 1.x blocks keep working.
 
 == Changelog ==
+
+= 2.0.1 =
+* Compatibility: tested with WordPress 7.2.
+* Editor: replaced components that WordPress 7.2 marks as deprecated (size field of the play button, colour swatches, the Background block's starting paragraph), so the block settings keep working in future WordPress versions.
 
 = 2.0.0 =
 * New: Space Lightplay Background block — YouTube, Vimeo or self-hosted video behind any blocks, with lossless conversion to and from the Video block and core Cover.

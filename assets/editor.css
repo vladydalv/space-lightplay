@@ -112,3 +112,7 @@
 	border-bottom-right-radius: var(--slp-r-br, 0) !important;
 	border-bottom-left-radius: var(--slp-r-bl, 0) !important;
 }
+
+/* Overlapping colour swatches in the colour rows (same look as core's colour settings). */
+.slp-color-indicators { display: flex; flex-shrink: 0; }
+.slp-color-indicators > * + * { margin-inline-start: -8px; }

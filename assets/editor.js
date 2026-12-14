@@ -261,8 +261,12 @@
 		panelBg: '#000000c7', panelText: '#ffffff', lightboxBackdrop: '#000000e0', playerBg: '#000000', overlayColor: '#000000'
 	};
 
-	var ZStack = c.__experimentalZStack;
 	var DropdownContentWrapper = c.__experimentalDropdownContentWrapper;
+	// Size field: DimensionControl replaces HeightControl since WP 7.0 (same label / value / onChange props).
+	var SizeControl = be.DimensionControl || be.HeightControl || be.__experimentalHeightControl || UnitControl;
+	// WP 7.2+ reads the inner blocks template from the block type; older versions need the `template` prop.
+	var BLOCK_TYPE_TEMPLATE = !!(window.spaceLightplayEditor && window.spaceLightplayEditor.blockTypeTemplate);
+	var BG_TEMPLATE = [['core/paragraph', { placeholder: __('Add text on top of the video…', TD) }]];
 	var ColorGradientControl = be.__experimentalColorGradientControl;
 	var RESET_ICON = el('svg', { xmlns: 'http://www.w3.org/2000/svg', viewBox: '0 0 24 24', width: 24, height: 24, 'aria-hidden': true },
 		el('path', { d: 'M7 11.5h10V13H7z' })
@@ -309,9 +313,10 @@
 							className: 'block-editor-panel-color-gradient-settings__dropdown' + (o.isOpen ? ' is-open' : '')
 						},
 							el(HStack, { justify: 'flex-start' },
-								el(ZStack, { isLayered: false, offset: -8 },
+								// Overlapping swatches: plain markup + CSS (the ZStack component is deprecated since WP 7.2).
+								el('div', { className: 'slp-color-indicators' },
 									indicators.map(function (ind, i) {
-										return el(c.Flex, { key: i, expanded: false }, el(c.ColorIndicator, { colorValue: ind }));
+										return el(c.ColorIndicator, { key: i, colorValue: ind });
 									})
 								),
 								el(c.FlexItem, { className: 'block-editor-panel-color-gradient-settings__color-name' }, props.label)
@@ -589,10 +594,12 @@
 				style: vars
 			} : { ref: radiusRef, className: 'slp-empty' }));
 		// Background: the block itself holds the content (like core/cover). Video: only the end-screen layer.
-		var innerProps = be.useInnerBlocksProps(isBgBlock ? blockProps : { className: 'slp-children' }, isBgBlock ? {
-			templateLock: false,
-			template: [['core/paragraph', { placeholder: __('Add text on top of the video…', TD) }]]
+		var innerProps = be.useInnerBlocksProps(isBgBlock ? blockProps : { className: 'slp-children' }, isBgBlock ? (BLOCK_TYPE_TEMPLATE ? {
+			templateLock: false
 		} : {
+			templateLock: false,
+			template: BG_TEMPLATE
+		}) : {
 			allowedBlocks: [END],
 			renderAppender: false,
 			templateLock: false
@@ -843,7 +850,7 @@
 		]) : null;
 
 		var buttonPanel = !isBgBlock && mode !== 'background' ? panel(__('Play button', TD), ['btnSize', 'btnRadius', 'iconCornerRadius', 'btnBlur', 'pulse'], [
-			item('btnSize', __('Size', TD), el(be.HeightControl || be.__experimentalHeightControl, {
+			item('btnSize', __('Size', TD), el(SizeControl, {
 				label: __('Size', TD),
 				value: a.btnSize,
 				onChange: function (v) { setAttributes({ btnSize: v || defs.btnSize }); }
@@ -1498,6 +1505,7 @@
 
 	blocks.registerBlockType(BG, {
 		icon: ICON_BACKGROUND,
+		template: BG_TEMPLATE,
 		edit: VideoEdit,
 		save: function () { return el(be.InnerBlocks.Content); },
 		transforms: {

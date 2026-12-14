@@ -2,7 +2,7 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
 	"name": "space-lightplay/end-screen",
-	"version": "2.0.0",
+	"version": "2.0.1",
 	"title": "Video end screen",
 	"category": "media",
 	"icon": "controls-repeat",
